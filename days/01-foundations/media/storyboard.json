@@ -2,8 +2,8 @@
   "day": 1,
   "title": "Foundations",
   "section": "foundations",
-  "narration_voice": "en-US-Paige:DragonHDV3Neural",
-  "disclosure": "Narration: AI-generated voice (Paige, Dragon HD V3, preview)",
+  "narration_voice": "en-US-Colin:DragonHDV3Neural",
+  "disclosure": "Narration: AI-generated voice (Colin, Dragon HD V3, preview)",
   "scenes": [
     {
       "type": "title",
@@ -12,7 +12,7 @@
       "sub": "What you need in Azure before the first speech call, and what each piece is for.",
       "beats": [
         {
-          "say": "Day one: foundations. Before the first speech call, you need four things in Azure. Here is what each one is, and how to get it."
+          "say": "Before you build anything with speech, you need a place to run it. That place is Azure. Never used it? Don't worry. We'll set it up together."
         }
       ]
     },
@@ -40,25 +40,25 @@
       ],
       "beats": [
         {
-          "say": "Azure is organised in four layers. At the top is your account: the identity you sign in with.",
+          "say": "Think of Azure as four boxes, one inside the other. The first is your account. That's simply who you are.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "Inside the account is a subscription. The subscription is the billing container. Everything you create is charged to one, and limits are counted per subscription.",
+          "say": "Inside that is a subscription. That's who pays. Every bill, and every limit, is counted here.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "Inside the subscription is a resource group: a folder that keeps one project's resources together.",
+          "say": "Next comes a resource group. It's just a folder. It keeps everything for one project in one place.",
           "show": {
             "shown": 3
           }
         },
         {
-          "say": "And inside the group is the resource: the service you actually call. For speech, that is a Foundry resource.",
+          "say": "And inside the folder is the resource. That's the service your code talks to. For speech, you want a Foundry resource.",
           "show": {
             "shown": 4
           }
@@ -77,26 +77,26 @@
       ],
       "beats": [
         {
-          "say": "Step one: register an account. Go to azure dot microsoft dot com slash free, and sign in with a Microsoft account or a GitHub account.",
+          "say": "So, step one. Get an account. Go to azure dot microsoft dot com slash free, and sign in with Microsoft or GitHub.",
           "show": {
             "shown": 1
           },
-          "caption": "Step one: register an account. Go to azure.microsoft.com/free, and sign in with a Microsoft account or a GitHub account."
+          "caption": "So, step one. Get an account. Go to azure.microsoft.com/free, and sign in with Microsoft or GitHub."
         },
         {
-          "say": "Azure asks for a phone number and a credit or debit card. They are there to confirm who you are. Signing up does not charge the card.",
+          "say": "Azure will ask for your phone number and a card. Signing up won't charge it. It's only there to check that you're really you.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "A new account comes with a two hundred dollar credit, to use within thirty days.",
+          "say": "And here's a nice bonus. New accounts get two hundred dollars in credit, to use in the first thirty days.",
           "show": {
             "shown": 3
           }
         },
         {
-          "say": "If your company already uses Azure, skip the sign-up, and sign in with your work account instead.",
+          "say": "Does your company already use Azure? Then skip all this, and sign in with your work account.",
           "show": {
             "shown": 4
           }
@@ -114,19 +114,19 @@
       ],
       "beats": [
         {
-          "say": "Step two: the subscription. Signing up creates your first one for you, so there is nothing more to do today.",
+          "say": "Step two is the easy one. When you sign up, Azure makes your first subscription for you. There's nothing to do today.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "When the thirty days end, or the credit is used up, you move the subscription to pay-as-you-go to keep going. From then on you pay only for what you use.",
+          "say": "When the thirty days are up, or the credit runs out, switch to pay-as-you-go to keep going. After that, you only pay for what you use.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "At work, the subscription usually exists already. Ask which one to use, and ask for a role that lets you create resources in it.",
+          "say": "At work, there's probably a subscription already. Ask which one to use. And ask for a role that lets you create resources.",
           "show": {
             "shown": 3
           }
@@ -144,19 +144,19 @@
       ],
       "beats": [
         {
-          "say": "Step three: a resource group. Make one group per project. This programme keeps everything in a single group.",
+          "say": "Step three. Make a resource group. One for each project is a good habit. For these thirty days, we'll use just one.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "The group has a location of its own, but the resources inside it can live in other regions.",
+          "say": "You'll pick a location for the group, but don't worry too much about it. The things inside can live in other places.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "The group is also your off switch. Delete it, and everything inside is deleted with it, and stops costing money.",
+          "say": "Here's why the folder matters. When you're finished, just delete it. Everything inside goes too, and you stop paying for it.",
           "show": {
             "shown": 3
           }
@@ -191,25 +191,25 @@
       ],
       "beats": [
         {
-          "say": "Step four: the resource itself. In the Azure portal, search for Foundry, and choose to create a Foundry resource. The form asks four things.",
+          "say": "Step four is the big one. In the Azure portal, search for Foundry, and create a Foundry resource. It asks you four things.",
           "show": {
             "shown": 0
           }
         },
         {
-          "say": "The subscription and the resource group are the two you just set up.",
+          "say": "The first two are easy. You already have them.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "The region decides where your audio is processed. Features differ by region, so choose it from the features you need, and from your data residency rules.",
+          "say": "Next, the region. That's where your audio gets processed. Not every region has every feature, so look for the ones you need. And check your company's rules on where data can go.",
           "show": {
             "shown": 3
           }
         },
         {
-          "say": "And the name must be unique across Azure, because it becomes part of your endpoint address. Then select review and create.",
+          "say": "Last, give it a name. It has to be one that nobody else in Azure is using, because it becomes part of the address your code calls. Then review it, and create.",
           "show": {
             "shown": "all"
           }
@@ -239,19 +239,19 @@
       ],
       "beats": [
         {
-          "say": "You will see two resource types that can run speech.",
+          "say": "Now, here's something that trips people up. You'll see two kinds of resource that can do speech.",
           "show": {
             "shown": 0
           }
         },
         {
-          "say": "The Foundry resource is the current one. It gives you speech alongside the other Foundry tools and models, and voice agents need it. This programme uses it throughout.",
+          "say": "Pick the Foundry resource. It's the current one, it comes with the other Foundry tools and models, and voice agents need it. It's what we'll use all the way through.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "The Speech resource is the older, speech-only type. It still works. Choose it if you need Speech Studio, or the free pricing tier.",
+          "say": "The other one is only for speech. It's older, but it still works. Pick it if you need Speech Studio, or the free tier.",
           "show": {
             "shown": "all"
           }
@@ -270,25 +270,25 @@
       ],
       "beats": [
         {
-          "say": "Once it is created, the resource gives you three things. An endpoint: the address your code calls.",
+          "say": "All done? Great. Now you have what your code needs. First, an endpoint. That's the address it calls.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "Two keys, on the page named Keys and Endpoint. Treat a key like a password, and never put it in code.",
+          "say": "Then, two keys. A key works like a password. So keep it safe, and never put it in your code.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "Or use no key at all. Sign in as yourself, and a role on the resource decides what you may call. Many companies require this.",
+          "say": "Or skip the keys. Sign in as yourself, and Azure checks what you're allowed to do. Many companies ask for this.",
           "show": {
             "shown": 3
           }
         },
         {
-          "say": "This programme creates two resources, in two regions, because no single region has every feature. One script does it, and saves the settings in one file for every later day.",
+          "say": "We'll make two resources, in two regions, because no single region has it all. Sounds like a lot of work? One script does it for you, and saves your settings for every day after this.",
           "show": {
             "shown": 4
           }
@@ -306,13 +306,13 @@
       "ok_prefix": "Round trip OK",
       "beats": [
         {
-          "say": "With the resource in place, one command proves it works in both directions.",
+          "say": "Now for the fun part. Does it work? You can find out with one command.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "Text is turned into speech, and that audio is transcribed back into text.",
+          "say": "It turns a sentence into speech. Then it listens to that speech, and writes the words back down.",
           "show": {
             "shown": "all"
           }
@@ -347,7 +347,7 @@
       ],
       "beats": [
         {
-          "say": "That is the foundation: an account, a subscription, a resource group, and a resource. Read the playbook, run the code, then move on to day two: the speech map."
+          "say": "And that's it. You're ready to build. Read the day one page, run the code, and then come back for day two."
         }
       ]
     }

@@ -11,7 +11,7 @@
 | Industry | All |
 | Status | GA, with preview items marked |
 
-**Watch:** the video demo at the top of this page (83 seconds, built from the output of `tour.py` below)
+**Watch:** the video demo at the top of this page (just over a minute and a half, built from the output of `tour.py` below)
 **Try without code:** [Voice Live playground](https://aka.ms/foundry-voice-live), [speech to text](https://aka.ms/foundry-speech-to-text), [text to speech](https://aka.ms/foundry-text-to-speech)
 
 ---

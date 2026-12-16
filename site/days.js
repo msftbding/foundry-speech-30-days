@@ -12,12 +12,12 @@ window.SECTIONS = [
 ];
 
 window.DAYS = [
-  { n: 1, section: "foundations", slug: "01-foundations", status: "video", seconds: 232, level: "Beginner", minutes: 30,
+  { n: 1, section: "foundations", slug: "01-foundations", status: "video", seconds: 226, level: "Beginner", minutes: 30,
     title: "Foundations: account, resources, regions, environment",
     outcome: "From nothing to a working speech call in under 30 minutes.",
     business: "The five decisions that stall speech projects in week one: subscription, regions, access, approvals and budget.",
     build: "Two Foundry resources in two regions, keys and Entra ID, quotas, and a text-to-speech-and-back round trip." },
-  { n: 2, section: "foundations", slug: "02-speech-map", status: "video", seconds: 83, level: "Beginner", minutes: 20,
+  { n: 2, section: "foundations", slug: "02-speech-map", status: "video", seconds: 94, level: "Beginner", minutes: 20,
     title: "The speech map: what Foundry Speech can do",
     outcome: "Try the four things speech does, without code, in 20 minutes.",
     business: "One platform instead of five vendors, and a map of which capability fits which problem.",

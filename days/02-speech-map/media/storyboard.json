@@ -2,8 +2,8 @@
   "day": 2,
   "title": "The speech map",
   "section": "foundations",
-  "narration_voice": "en-US-Paige:DragonHDV3Neural",
-  "disclosure": "Narration: AI-generated voice (Paige, Dragon HD V3, preview)",
+  "narration_voice": "en-US-Colin:DragonHDV3Neural",
+  "disclosure": "Narration: AI-generated voice (Colin, Dragon HD V3, preview)",
   "scenes": [
     {
       "type": "title",
@@ -11,7 +11,9 @@
       "heading": "The speech map",
       "sub": "Four things speech can do, each from one real call.",
       "beats": [
-        { "say": "Day two: the speech map. Four things speech can do, each shown with one real call." }
+        {
+          "say": "What can speech do for you? Probably more than you think. Let's take a quick tour, with four real examples."
+        }
       ]
     },
     {
@@ -26,8 +28,18 @@
         "Listen: audio into text and insight"
       ],
       "beats": [
-        { "say": "Most people still picture dictation and a robotic voice.", "show": { "shown": 0 } },
-        { "say": "Today it is one platform that can converse, speak, show, translate, and listen.", "show": { "shown": "all" } }
+        {
+          "say": "When most people think of speech, they picture dictation, or a robot voice.",
+          "show": {
+            "shown": 0
+          }
+        },
+        {
+          "say": "But a lot has changed. Today, it can talk with you, read aloud for you, put a face to the words, translate, and listen.",
+          "show": {
+            "shown": "all"
+          }
+        }
       ]
     },
     {
@@ -36,14 +48,41 @@
       "kicker": "1 · Converse",
       "heading": "A spoken question, a spoken answer",
       "beats": [
-        { "say": "First, converse. A caller asks a question out loud.",
-          "show": { "tags": ["Voice Live"], "quote": "One live session: the caller speaks, the agent answers.", "label": "Voice Live API, model gpt-realtime-mini" } },
-        { "clip": "out/day02/converse-question.wav",
+        {
+          "say": "Let's start with a conversation. Here's a caller, asking an AI agent a question.",
+          "show": {
+            "tags": [
+              "Voice Live"
+            ],
+            "quote": "One live session: the caller speaks, the agent answers.",
+            "label": "Voice Live API, model gpt-realtime-mini"
+          }
+        },
+        {
+          "clip": "out/day02/converse-question.wav",
           "caption": "Caller: Hi, I'd like to know what Foundry Speech can do for a contact centre. Keep it to two sentences.",
-          "show": { "tags": ["Caller", "AI-generated voice"], "quote": "“What can Foundry Speech do for a contact centre?”", "label": "Input audio sent to the agent, synthesized for this demo" } },
-        { "clip": "out/day02/converse-answer.wav",
+          "show": {
+            "tags": [
+              "Caller",
+              "AI-generated voice"
+            ],
+            "quote": "“What can Foundry Speech do for a contact centre?”",
+            "label": "Input audio sent to the agent, synthesized for this demo"
+          }
+        },
+        {
+          "clip": "out/day02/converse-answer.wav",
           "caption": "Agent: Sure! Foundry Speech can transcribe calls live or from recordings, power voice agents that respond to callers, speak naturally, and translate between languages. It's designed to streamline communication and improve customer service.",
-          "show": { "tags": ["Agent", "AI-generated voice", "Unedited answer"], "quote": "“Foundry Speech can transcribe calls live or from recordings…”", "label": "Voice Live answer, voice en-US-Ava:DragonHDLatestNeural" } }
+          "show": {
+            "tags": [
+              "Agent",
+              "AI-generated voice",
+              "Unedited answer"
+            ],
+            "quote": "“Foundry Speech can transcribe calls live or from recordings…”",
+            "label": "Voice Live answer, voice en-US-Ava:DragonHDLatestNeural"
+          }
+        }
       ]
     },
     {
@@ -53,16 +92,46 @@
       "heading": "The same sentence, two voice models",
       "quote": "“Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.”",
       "beats": [
-        { "say": "Next, speak. One sentence in a neural voice.",
-          "show": { "tags": ["Text to speech"], "label": "Two models, same text" } },
-        { "clip": "out/day02/speak-neural.wav",
+        {
+          "say": "Next, just the voice. Here's one sentence, in a neural voice.",
+          "show": {
+            "tags": [
+              "Text to speech"
+            ],
+            "label": "Two models, same text"
+          }
+        },
+        {
+          "clip": "out/day02/speak-neural.wav",
           "caption": "Neural voice: Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.",
-          "show": { "tags": ["Neural voice", "AI-generated voice"], "label": "en-US-AvaMultilingualNeural" } },
-        { "say": "And in an HD voice.",
-          "show": { "tags": ["HD voice"], "label": "en-US-Ava:DragonHDLatestNeural" } },
-        { "clip": "out/day02/speak-hd.wav",
+          "show": {
+            "tags": [
+              "Neural voice",
+              "AI-generated voice"
+            ],
+            "label": "en-US-AvaMultilingualNeural"
+          }
+        },
+        {
+          "say": "Now the same words, in an HD voice. Listen for the difference.",
+          "show": {
+            "tags": [
+              "HD voice"
+            ],
+            "label": "en-US-Ava:DragonHDLatestNeural"
+          }
+        },
+        {
+          "clip": "out/day02/speak-hd.wav",
           "caption": "HD voice: Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.",
-          "show": { "tags": ["HD voice", "AI-generated voice"], "label": "en-US-Ava:DragonHDLatestNeural" } }
+          "show": {
+            "tags": [
+              "HD voice",
+              "AI-generated voice"
+            ],
+            "label": "en-US-Ava:DragonHDLatestNeural"
+          }
+        }
       ]
     },
     {
@@ -70,11 +139,22 @@
       "section": "show",
       "kicker": "3 · Show",
       "heading": "One line of text becomes a presenter",
-      "tags": ["AI avatar: Celine, preview", "AI-generated voice", "Batch avatar synthesis"],
-      "slot": { "x": 512, "y": 300, "w": 896, "h": 504 },
+      "tags": [
+        "AI avatar: Celine, preview",
+        "AI-generated voice",
+        "Batch avatar synthesis"
+      ],
+      "slot": {
+        "x": 512,
+        "y": 300,
+        "w": 896,
+        "h": 504
+      },
       "beats": [
-        { "clip": "out/day02/show-avatar.mp4",
-          "caption": "Avatar: Hello, I'm an AI avatar. I can present your training, your product updates, or your front desk, in many languages." }
+        {
+          "clip": "out/day02/show-avatar.mp4",
+          "caption": "Avatar: Hello, I'm an AI avatar. I can present your training, your product updates, or your front desk, in many languages."
+        }
       ]
     },
     {
@@ -85,23 +165,51 @@
       "label": "“Quick update from the support team. Call volume was up 12% this week, but average handling time dropped to 4 minutes…”",
       "source": "Fast transcription of a 12.0-second recording returned in 0.99 seconds in this run. The recording was synthesized for the demo.",
       "beats": [
-        { "say": "Finally, listen. Twelve seconds of audio, transcribed in about one second." }
+        {
+          "say": "Last one. Listening. This was twelve seconds of audio. Turning it into text took about one second."
+        }
       ]
     },
     {
       "type": "table",
       "kicker": "The map",
       "heading": "Pick the row that matches your problem",
-      "columns": ["You want to", "Capability", "Days"],
+      "columns": [
+        "You want to",
+        "Capability",
+        "Days"
+      ],
       "rows": [
-        ["Converse", "Voice Live voice agents", "3–7"],
-        ["Speak", "Neural, HD and MAI voices", "8–11"],
-        ["Show", "Video, photo and real-time avatars", "12–14"],
-        ["Translate", "Speech translation, Live Interpreter, video translation", "15–17"],
-        ["Listen", "Transcription, LLM Speech, pronunciation assessment", "18–24"]
+        [
+          "Converse",
+          "Voice Live voice agents",
+          "3–7"
+        ],
+        [
+          "Speak",
+          "Neural, HD and MAI voices",
+          "8–11"
+        ],
+        [
+          "Show",
+          "Video, photo and real-time avatars",
+          "12–14"
+        ],
+        [
+          "Translate",
+          "Speech translation, Live Interpreter, video translation",
+          "15–17"
+        ],
+        [
+          "Listen",
+          "Transcription, LLM Speech, pronunciation assessment",
+          "18–24"
+        ]
       ],
       "beats": [
-        { "say": "One platform, one bill, one security model. Pick the row that matches your problem, and start there." }
+        {
+          "say": "So, where should you start? Find the row that sounds like your problem, and go to those days. It's all one platform, so you can always add more later."
+        }
       ]
     }
   ]
