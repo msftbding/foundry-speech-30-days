@@ -11,7 +11,7 @@
 | Industry | All |
 | Status | GA, with preview items marked |
 
-**Watch:** the video demo at the top of this page (81 seconds, built from the output of `tour.py` below)
+**Watch:** the video demo at the top of this page (83 seconds, built from the output of `tour.py` below)
 **Try without code:** [Voice Live playground](https://aka.ms/foundry-voice-live), [speech to text](https://aka.ms/foundry-speech-to-text), [text to speech](https://aka.ms/foundry-text-to-speech)
 
 ---
@@ -43,7 +43,7 @@
 | Cloud only | Cloud, containers and on-device options |
 
 ### The number
-Coverage is the figure to remember today: **more than 140 locales for speech to text and more than 500 neural voices for text to speech** (source: [Azure Speech documentation](https://learn.microsoft.com/azure/ai-services/speech-service/overview), read December 2026). Check the [language support page](https://learn.microsoft.com/azure/ai-services/speech-service/language-support) for the languages your customers speak.
+Coverage is the figure to remember today: **more than 140 locales for speech to text and more than 500 neural voices for text to speech** (source: [Foundry Speech documentation](https://learn.microsoft.com/azure/ai-services/speech-service/overview), read December 2026). Check the [language support page](https://learn.microsoft.com/azure/ai-services/speech-service/language-support) for the languages your customers speak.
 
 ### What it costs
 Nothing today: the playgrounds run on the resources from Day 1 and a few minutes of use costs cents. Each later day gives a per-minute or per-hour example for its capability.
@@ -184,4 +184,4 @@ From the tour, write down one capability that surprised you and one business pro
 ### Next
 - [Day 1 — Foundations](../01-foundations/README.md)
 - [Day 3 — Your first voice agent with Voice Live](../03-first-voice-agent/README.md)
-- Docs: [What's new in Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/releasenotes), [Voice Live overview](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live)
+- Docs: [Foundry Speech release notes](https://learn.microsoft.com/azure/ai-services/speech-service/releasenotes), [Voice Live overview](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live)

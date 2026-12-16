@@ -187,7 +187,7 @@ def build(day_dir: Path, silent: bool) -> None:
         "section": board["section"],
         "day": board["day"],
         "footer": f"Day {board['day']}, {board['title']}",
-        "disclosure": board.get("disclosure", "Narration: AI-generated voice (Azure Speech)"),
+        "disclosure": board.get("disclosure", "Narration: AI-generated voice (Foundry Speech)"),
     }
 
     with tempfile.TemporaryDirectory(prefix="fs30-video-") as tmp_name:

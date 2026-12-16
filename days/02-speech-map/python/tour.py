@@ -38,7 +38,12 @@ MEETING = (
     "but average handling time dropped to four minutes, mostly because the new voice agent "
     "now answers order status questions on its own."
 )
-QUESTION = "Hi, I'd like to know what Azure Speech can do for a contact centre. Keep it to two sentences."
+QUESTION = "Hi, I'd like to know what Foundry Speech can do for a contact centre. Keep it to two sentences."
+INSTRUCTIONS = (
+    "You are a concise, friendly product specialist for Foundry Speech. Answer in at most two sentences. "
+    "Use only these facts: Foundry Speech transcribes calls live or from recordings, powers voice agents that "
+    "answer callers, speaks in natural voices, and translates speech between languages."
+)
 AVATAR_LINE = "Hello, I'm an AI avatar. I can present your training, your product updates, or your front desk, in many languages."
 AVATAR = "celine"  # a standard avatar (preview); it takes no style setting
 NEURAL_VOICE = "en-US-AvaMultilingualNeural"
@@ -127,7 +132,7 @@ async def converse_once(settings, model: str, question_pcm: bytes) -> tuple[byte
         await ws.send(json.dumps({
             "type": "session.update",
             "session": {
-                "instructions": "You are a concise, friendly product specialist for Azure Speech. Answer in at most two sentences.",
+                "instructions": INSTRUCTIONS,
                 "modalities": ["text", "audio"],
                 "voice": {"name": HD_VOICE, "type": "azure-standard"},
                 "input_audio_format": "pcm16",

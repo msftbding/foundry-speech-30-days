@@ -74,7 +74,7 @@
     main.innerHTML = `
       <section class="hero"><div class="wrap hero-grid">
         <div>
-          <h1>Thirty days of Azure Speech demos.</h1>
+          <h1>Thirty days of Foundry Speech demos.</h1>
           <p class="lead">A video demo, a business page and runnable code each day.</p>
           <div class="actions">
             ${first ? `<a class="btn btn--primary" href="#/day/${first.slug}">Watch day ${first.n}</a>` : ""}

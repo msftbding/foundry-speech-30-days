@@ -42,7 +42,7 @@ To hold a phone call, software has to do five things at once: hear speech throug
 |---|---|---|---|
 | What it is | A managed voice-agent service | A speech-to-speech model you call directly | Speech to text, a language model and text to speech, joined by your code |
 | Choice of language model | Realtime and text models, changed with one setting | The Realtime models | Anything |
-| Choice of voice | The Azure voice library, including HD and custom voices | The voices built into the model | Anything |
+| Choice of voice | The Foundry Speech voice library, including HD and custom voices | The voices built into the model | Anything |
 | Noise suppression, echo cancellation, end-of-turn detection | Built in, with Azure's own options | Simpler options | You build or buy them |
 | Pick it when | You want a production voice agent with the least engineering | You already build on that API and its voices suit you | You need a component the other two cannot use |
 
@@ -60,7 +60,7 @@ You do not pick a price tier. You pick a model, and the model decides the tier.
 | Standard | `gpt-realtime-2.1-mini`, `gpt-4.1-mini` | $0.015 | $0.026 |
 | Lite | `gpt-4.1-nano`, `gpt-5-nano` | $0.015 | $0.025 |
 
-These are the rates for Azure speech input and a standard Azure voice. Text tokens are charged as well, and speech-to-speech models have their own audio rates. Output matters most: in our call it was over 80% of the cost, so an agent that answers briefly is cheaper as well as better. Prices change; check the [pricing page](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) before you budget.
+These are the rates for Foundry Speech input and a standard voice. Text tokens are charged as well, and speech-to-speech models have their own audio rates. Output matters most: in our call it was over 80% of the cost, so an agent that answers briefly is cheaper as well as better. Prices change; check the [pricing page](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) before you budget.
 
 ### Trust
 - **Say that it is AI.** The greeting does this in its first sentence. Some places require it by law, so check the rules where you operate.
@@ -209,7 +209,7 @@ For production browser and mobile clients, Voice Live also offers WebRTC (previe
 Two kinds of model sit behind the same connection:
 
 - **Speech to speech** (`gpt-realtime-...`): one model hears the audio and answers. It can react to tone as well as words.
-- **Text models** (`gpt-4.1-...`, `gpt-5-...`): Azure Speech transcribes, the model answers in text, and an Azure voice reads it out. Voice Live runs the chain for you.
+- **Text models** (`gpt-4.1-...`, `gpt-5-...`): Foundry Speech transcribes, the model answers in text, and a Foundry Speech voice reads it out. Voice Live runs the chain for you.
 
 We ran the same three questions twice on each model, from one laptop to East US 2, on 15 December 2026:
 

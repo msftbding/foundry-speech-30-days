@@ -1,6 +1,6 @@
 # Foundry Speech in 30 Days
 
-Thirty short lessons that show what Azure Speech in Foundry Tools can do, why it matters to a business, and how to build it. Each day has a video demo, a playbook page for decision makers, and runnable code for developers.
+Thirty short lessons that show what Foundry Speech can do, why it matters to a business, and how to build it. Each day has a video demo, a playbook page for decision makers, and runnable code for developers.
 
 Status: in progress. Days 1–3 are written; the rest are listed on the site as planned.
 

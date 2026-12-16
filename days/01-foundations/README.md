@@ -292,7 +292,7 @@ A `401 Authentication error` with keyless sign-in almost always means the data r
 
 ```
 In this repo, read AGENTS.md and shared/speech_env.py. Write a Python script that
-synthesizes a sentence to out/hello.wav with the Azure Speech SDK, transcribes that
+synthesizes a sentence to out/hello.wav with the Speech SDK, transcribes that
 file back to text, and prints both. Read the key and region from .env through
 shared/speech_env.py. Check result.reason on both calls and print cancellation
 details on failure. Do not print the key.

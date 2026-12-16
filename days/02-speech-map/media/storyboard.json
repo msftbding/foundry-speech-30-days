@@ -39,11 +39,11 @@
         { "say": "First, converse. A caller asks a question out loud.",
           "show": { "tags": ["Voice Live"], "quote": "One live session: the caller speaks, the agent answers.", "label": "Voice Live API, model gpt-realtime-mini" } },
         { "clip": "out/day02/converse-question.wav",
-          "caption": "Caller: Hi, I'd like to know what Azure Speech can do for a contact centre. Keep it to two sentences.",
-          "show": { "tags": ["Caller", "AI-generated voice"], "quote": "“What can Azure Speech do for a contact centre?”", "label": "Input audio sent to the agent, synthesized for this demo" } },
+          "caption": "Caller: Hi, I'd like to know what Foundry Speech can do for a contact centre. Keep it to two sentences.",
+          "show": { "tags": ["Caller", "AI-generated voice"], "quote": "“What can Foundry Speech do for a contact centre?”", "label": "Input audio sent to the agent, synthesized for this demo" } },
         { "clip": "out/day02/converse-answer.wav",
-          "caption": "Agent: Azure Speech can transcribe and analyze customer calls in real time, with sentiment insights and automated assistance. It also helps with voice interaction, speech translation, and voice-enabled IVR.",
-          "show": { "tags": ["Agent", "AI-generated voice", "Unedited answer"], "quote": "“Azure Speech can transcribe and analyze customer calls in real time…”", "label": "Voice Live answer, voice en-US-Ava:DragonHDLatestNeural" } }
+          "caption": "Agent: Sure! Foundry Speech can transcribe calls live or from recordings, power voice agents that respond to callers, speak naturally, and translate between languages. It's designed to streamline communication and improve customer service.",
+          "show": { "tags": ["Agent", "AI-generated voice", "Unedited answer"], "quote": "“Foundry Speech can transcribe calls live or from recordings…”", "label": "Voice Live answer, voice en-US-Ava:DragonHDLatestNeural" } }
       ]
     },
     {
