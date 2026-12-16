@@ -1,0 +1,108 @@
+{
+  "day": 2,
+  "title": "The speech map",
+  "section": "foundations",
+  "narration_voice": "en-US-Paige:DragonHDV3Neural",
+  "disclosure": "Narration: AI-generated voice (Paige, Dragon HD V3, preview)",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Day 02 · Foundations",
+      "heading": "The speech map",
+      "sub": "Four things speech can do, each from one real call.",
+      "beats": [
+        { "say": "Day two: the speech map. Four things speech can do, each shown with one real call." }
+      ]
+    },
+    {
+      "type": "points",
+      "kicker": "The problem",
+      "heading": "Most people's picture of speech is ten years old",
+      "items": [
+        "Converse: voice agents that talk, listen and act",
+        "Speak: natural, expressive voices",
+        "Show: avatars for video and live conversation",
+        "Translate: speech and video across languages",
+        "Listen: audio into text and insight"
+      ],
+      "beats": [
+        { "say": "Most people still picture dictation and a robotic voice.", "show": { "shown": 0 } },
+        { "say": "Today it is one platform that can converse, speak, show, translate, and listen.", "show": { "shown": "all" } }
+      ]
+    },
+    {
+      "type": "audio",
+      "section": "converse",
+      "kicker": "1 · Converse",
+      "heading": "A spoken question, a spoken answer",
+      "beats": [
+        { "say": "First, converse. A caller asks a question out loud.",
+          "show": { "tags": ["Voice Live"], "quote": "One live session: the caller speaks, the agent answers.", "label": "Voice Live API, model gpt-realtime-mini" } },
+        { "clip": "out/day02/converse-question.wav",
+          "caption": "Caller: Hi, I'd like to know what Azure Speech can do for a contact centre. Keep it to two sentences.",
+          "show": { "tags": ["Caller", "AI-generated voice"], "quote": "“What can Azure Speech do for a contact centre?”", "label": "Input audio sent to the agent, synthesized for this demo" } },
+        { "clip": "out/day02/converse-answer.wav",
+          "caption": "Agent: Azure Speech can transcribe and analyze customer calls in real time, with sentiment insights and automated assistance. It also helps with voice interaction, speech translation, and voice-enabled IVR.",
+          "show": { "tags": ["Agent", "AI-generated voice", "Unedited answer"], "quote": "“Azure Speech can transcribe and analyze customer calls in real time…”", "label": "Voice Live answer, voice en-US-Ava:DragonHDLatestNeural" } }
+      ]
+    },
+    {
+      "type": "audio",
+      "section": "speak",
+      "kicker": "2 · Speak",
+      "heading": "The same sentence, two voice models",
+      "quote": "“Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.”",
+      "beats": [
+        { "say": "Next, speak. One sentence in a neural voice.",
+          "show": { "tags": ["Text to speech"], "label": "Two models, same text" } },
+        { "clip": "out/day02/speak-neural.wav",
+          "caption": "Neural voice: Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.",
+          "show": { "tags": ["Neural voice", "AI-generated voice"], "label": "en-US-AvaMultilingualNeural" } },
+        { "say": "And in an HD voice.",
+          "show": { "tags": ["HD voice"], "label": "en-US-Ava:DragonHDLatestNeural" } },
+        { "clip": "out/day02/speak-hd.wav",
+          "caption": "HD voice: Thanks for calling Contoso. Your order left our warehouse this morning, and it should reach you on Thursday.",
+          "show": { "tags": ["HD voice", "AI-generated voice"], "label": "en-US-Ava:DragonHDLatestNeural" } }
+      ]
+    },
+    {
+      "type": "video",
+      "section": "show",
+      "kicker": "3 · Show",
+      "heading": "One line of text becomes a presenter",
+      "tags": ["AI avatar: Celine, preview", "AI-generated voice", "Batch avatar synthesis"],
+      "slot": { "x": 512, "y": 300, "w": 896, "h": 504 },
+      "beats": [
+        { "clip": "out/day02/show-avatar.mp4",
+          "caption": "Avatar: Hello, I'm an AI avatar. I can present your training, your product updates, or your front desk, in many languages." }
+      ]
+    },
+    {
+      "type": "stat",
+      "section": "listen",
+      "kicker": "4 · Listen",
+      "stat": "12 s of audio in 1 s",
+      "label": "“Quick update from the support team. Call volume was up 12% this week, but average handling time dropped to 4 minutes…”",
+      "source": "Fast transcription of a 12.0-second recording returned in 0.99 seconds in this run. The recording was synthesized for the demo.",
+      "beats": [
+        { "say": "Finally, listen. Twelve seconds of audio, transcribed in about one second." }
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "The map",
+      "heading": "Pick the row that matches your problem",
+      "columns": ["You want to", "Capability", "Days"],
+      "rows": [
+        ["Converse", "Voice Live voice agents", "3–7"],
+        ["Speak", "Neural, HD and MAI voices", "8–11"],
+        ["Show", "Video, photo and real-time avatars", "12–14"],
+        ["Translate", "Speech translation, Live Interpreter, video translation", "15–17"],
+        ["Listen", "Transcription, LLM Speech, pronunciation assessment", "18–24"]
+      ],
+      "beats": [
+        { "say": "One platform, one bill, one security model. Pick the row that matches your problem, and start there." }
+      ]
+    }
+  ]
+}

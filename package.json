@@ -1,0 +1,17 @@
+{
+  "name": "foundry-speech-30-days",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Samples for Foundry Speech in 30 Days",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@azure/ai-voicelive": "^1.1.1",
+    "@azure/core-auth": "^1.11.0",
+    "@azure/identity": "^4.4.0",
+    "dotenv": "^16.4.5",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0"
+  }
+}

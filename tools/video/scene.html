@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scene</title>
+<link rel="stylesheet" href="../../site/fonts/fonts.css">
+<style>
+  /* Hallmark · v2.0.0 · video frame · theme: Almanac (deal: manual) · same tokens as site/styles.css */
+  :root {
+    --color-paper: oklch(91% 0.010 245); --color-paper-2: oklch(88% 0.011 245);
+    --color-ink: oklch(16% 0.020 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(38% 0.016 245);
+    --color-rule: oklch(80% 0.012 240); --color-rule-2: oklch(32% 0.018 240);
+    --color-accent: oklch(45% 0.180 350); --color-accent-ink: oklch(97% 0.006 245);
+    --color-sheet: oklch(97% 0.006 245);
+    --color-on-ink: oklch(93.5% 0.008 245); --color-on-ink-muted: oklch(74% 0.014 245); --color-on-ink-accent: oklch(78% 0.130 350);
+    --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Newsreader", ui-serif, Georgia, serif;
+    --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+    --edge: 120px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-optical-sizing: auto; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  .num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+
+  /* Running head, as a reference book sets it */
+  .head { position: absolute; left: 0; right: 0; top: 0; height: 90px; padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--color-ink); font: 600 30px/1 var(--font-display); color: var(--color-ink); letter-spacing: -0.02em; }
+  .head .mark span { color: var(--color-accent); font-weight: 500; margin-left: 12px; }
+  .head .where { font-weight: 500; color: var(--color-muted); letter-spacing: -0.01em; }
+  .head .where .num { color: var(--color-accent); font-size: 28px; letter-spacing: 0; margin-right: 16px; }
+
+  .stage { position: absolute; left: var(--edge); right: var(--edge); top: 90px; bottom: 224px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 132px; line-height: 0.95; letter-spacing: -0.035em; max-width: 1500px; }
+  h2 { font-size: 66px; line-height: 1.05; margin-bottom: 36px; max-width: 1560px; }
+  .figure { font: 500 64px/1 var(--font-outlier); color: var(--color-ink); letter-spacing: -0.04em; margin-bottom: 30px; }
+  .sub { font-size: 46px; line-height: 1.35; max-width: 1300px; margin-top: 36px; }
+  .hidden { visibility: hidden; }
+
+  ol.points { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-rule-2); }
+  ol.points li { padding: 20px 0; border-top: 1px solid var(--color-rule-2); font-size: 40px; line-height: 1.3; }
+
+  /* Nested layers: each row sits inside the one above, so the indent carries the meaning */
+  .ladder { display: flex; flex-direction: column; gap: 10px; }
+  .ladder div { display: grid; grid-template-columns: 420px 1fr; align-items: baseline; gap: 32px; padding: 24px 32px; background: var(--color-sheet); border-top: 2px solid var(--color-ink); font-size: 34px; line-height: 1.3; }
+  .ladder b { font: 600 40px/1.2 var(--font-display); color: var(--color-ink); letter-spacing: -0.015em; }
+
+  /* A recorded call: the transcript is the caption, so it takes the caption band's room */
+  .stage.tall { bottom: 52px; }
+  .call { background: var(--color-sheet); border-top: 2px solid var(--color-ink); padding: 8px 32px 12px; }
+  .call li { display: grid; grid-template-columns: 130px 1fr 130px; gap: 24px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--color-rule); font-size: 31px; line-height: 1.28; }
+  .call li:first-child { border-top: 0; }
+  .call ol { list-style: none; margin: 0; padding: 0; }
+  .call b { font: 600 28px/1.3 var(--font-display); color: var(--color-ink); }
+  .call .agent b { color: var(--color-accent); }
+  .call .num { font-size: 26px; text-align: right; color: var(--color-accent); }
+  .strip { display: flex; align-items: center; gap: 2px; height: 92px; margin-top: 24px; border-bottom: 1px solid var(--color-rule-2); }
+  .strip span { flex: 1 1 0; min-height: 1px; background: var(--color-muted); opacity: 0.45; }
+  .strip .now { background: var(--color-accent); opacity: 1; }
+  .shot { align-self: flex-start; display: block; width: auto; height: auto; max-width: 100%; max-height: 600px; border-top: 2px solid var(--color-ink); }
+
+  .sheet { background: var(--color-sheet); border-top: 2px solid var(--color-ink); }
+  table { border-collapse: collapse; width: 100%; font-size: 33px; line-height: 1.3; }
+  th { text-align: left; font: 500 24px/1.3 var(--font-body); color: var(--color-muted); padding: 18px 32px 14px; border-bottom: 2px solid var(--color-rule-2); }
+  td { padding: 16px 32px; border-top: 1px solid var(--color-rule); vertical-align: top; }
+  tbody tr:first-child td { border-top: 0; }
+  td:first-child { font: 600 33px/1.3 var(--font-display); color: var(--color-ink); letter-spacing: -0.01em; white-space: nowrap; }
+  td.figures { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .terminal { background: var(--color-ink); color: var(--color-on-ink); }
+  .terminal .bar { padding: 16px 32px; font: 400 22px/1 var(--font-outlier); color: var(--color-on-ink-muted); border-bottom: 1px solid var(--color-rule-2); }
+  .terminal pre { margin: 0; padding: 26px 32px 30px; font: 400 28px/1.5 var(--font-outlier); white-space: pre-wrap; word-break: break-word; min-height: 330px; }
+  .terminal .cmd::before { content: "$ "; color: var(--color-on-ink-accent); }
+  .terminal .out { color: var(--color-on-ink-muted); }
+  .terminal .ok { color: var(--color-on-ink-accent); font-weight: 500; }
+
+  .tags { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tag { font: 500 22px/1 var(--font-display); color: var(--color-ink); border: 1px solid var(--color-ink); border-radius: 2px; padding: 9px 14px; }
+  .clip-head { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 20px 32px; }
+  .clip-head .label { font-size: 24px; color: var(--color-muted); }
+  .wave { position: relative; height: 190px; margin: 0 32px; display: flex; align-items: center; gap: 3px; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule-2); }
+  .wave::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--color-rule); }
+  .wave span { flex: 1 1 0; background: var(--color-ink); min-height: 1px; position: relative; }
+  .axis { display: flex; justify-content: space-between; padding: 10px 32px 16px; font: 400 22px/1 var(--font-outlier); color: var(--color-muted); }
+  .quote { font-size: 44px; line-height: 1.3; margin-top: 32px; max-width: 1560px; color: var(--color-ink); }
+
+  .video-head { position: absolute; left: var(--edge); right: var(--edge); top: 122px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .video-head h2 { font-size: 56px; margin: 0; }
+  .videoslot { position: absolute; background: var(--color-sheet); border-top: 2px solid var(--color-ink); }
+
+  .stat { font: 600 136px/1 var(--font-display); color: var(--color-ink); letter-spacing: -0.035em; padding-bottom: 30px; border-bottom: 2px solid var(--color-rule-2); margin-bottom: 30px; }
+  .stat-label { font-size: 42px; line-height: 1.35; max-width: 1500px; color: var(--color-ink); margin-bottom: 20px; }
+  .source { font-size: 26px; line-height: 1.4; color: var(--color-muted); max-width: 1400px; }
+
+  .links { display: flex; gap: 16px; margin-top: 48px; }
+  .links span { font: 500 34px/1 var(--font-display); color: var(--color-ink); border: 1px solid var(--color-ink); border-radius: 2px; padding: 24px 36px; }
+  .links span:first-child { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+  .caption { position: absolute; left: 0; right: 0; bottom: 52px; height: 172px; padding: 0 var(--edge); display: flex; align-items: center; background: var(--color-ink); color: var(--color-on-ink); font-size: 36px; line-height: 1.3; }
+  .caption:empty { display: none; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; background: var(--color-paper-2); font-size: 22px; color: var(--color-muted); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const pad = (n) => String(n).padStart(2, "0");
+  const shown = (i) => (data.shown === undefined || data.shown === "all" || i < data.shown ? "" : "hidden");
+  const tags = (data.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  const figures = (c) => /^[\d\s.,:–-]+$/.test(String(c));
+
+  // "3 · Show" becomes a mono figure and a name in the running head; the title scene keeps the day number as its figure.
+  const parts = String(data.kicker || "").split(" · ");
+  const where = parts.length > 1 && /^\d+$/.test(parts[0])
+    ? `<span class="num">${esc(parts[0])}</span>${esc(parts.slice(1).join(", "))}`
+    : esc(parts.join(", "));
+  let body = "";
+
+  if (data.type === "title") {
+    body = `<div class="stage"><p class="figure">${pad(data.day || "")}</p><h1>${esc(data.heading)}</h1><p class="sub">${esc(data.sub)}</p></div>`;
+  } else if (data.type === "points") {
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><ol class="points">${(data.items || [])
+      .map((item, i) => `<li class="${shown(i)}">${esc(item)}</li>`).join("")}</ol></div>`;
+  } else if (data.type === "ladder") {
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><div class="ladder">${(data.items || [])
+      .map(([name, note], i) => `<div class="${shown(i)}" style="margin-left:${i * 110}px"><b>${esc(name)}</b><span>${esc(note)}</span></div>`).join("")}</div></div>`;
+  } else if (data.type === "call") {
+    const bars = (data.peaks || []).map((p, i, all) => {
+      const at = i / all.length;
+      return `<span class="${data.to && at >= data.from && at < data.to ? "now" : ""}" style="height:${Math.max(1, Math.round(p * 100))}%"></span>`;
+    }).join("");
+    const turns = (data.turns || []).map((t, i) => `<li class="${t.who} ${shown(i)}"><b>${t.who === "agent" ? "Agent" : "Guest"}</b><span>${esc(t.text)}</span><span class="num">${t.response_seconds ? `${Number(t.response_seconds).toFixed(1)} s` : ""}</span></li>`).join("");
+    const tall = data.caption ? "" : "tall";
+    body = `<div class="stage ${tall}"><h2 style="font-size:54px;margin-bottom:22px">${esc(data.heading)}</h2><div class="call"><ol>${turns}</ol></div><div class="strip">${bars}</div></div>`;
+  } else if (data.type === "image") {
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><img class="shot" src="${esc(data.image)}" alt=""></div>`;
+  } else if (data.type === "table") {
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><div class="sheet"><table><thead><tr>${data.columns
+      .map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${data.rows
+      .map((row, i) => `<tr class="${shown(i)}">${row.map((c) => `<td class="${figures(c) ? "figures" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  } else if (data.type === "terminal") {
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><div class="terminal"><div class="bar">${esc(data.title || "Terminal")}</div><pre>${(data.lines || [])
+      .map((line, i) => `<div class="${line.t} ${shown(i)}">${esc(line.text)}</div>`).join("")}</pre></div></div>`;
+  } else if (data.type === "audio") {
+    // The bars are the real peaks of the clip that plays on this beat; with no clip the chart stays flat.
+    const peaks = data.peaks || [];
+    const bars = peaks.map((p) => `<span style="height:${Math.max(1, Math.round(p * 100))}%"></span>`).join("");
+    const end = data.seconds ? `${Number(data.seconds).toFixed(1)} s` : "";
+    const mid = data.seconds ? `${(Number(data.seconds) / 2).toFixed(1)} s` : "";
+    body = `<div class="stage"><h2>${esc(data.heading)}</h2><div class="sheet">
+      <div class="clip-head"><div class="tags">${tags}</div><p class="label">${esc(data.label)}</p></div>
+      <div class="wave">${bars}</div>
+      <div class="axis"><span>${peaks.length ? "0.0 s" : ""}</span><span>${mid}</span><span>${end}</span></div>
+    </div><p class="quote">${esc(data.quote)}</p></div>`;
+  } else if (data.type === "video") {
+    const s = data.slot;
+    body = `<div class="video-head"><h2>${esc(data.heading)}</h2><div class="tags">${tags}</div></div>
+      <div class="videoslot" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px"></div>`;
+  } else if (data.type === "stat") {
+    body = `<div class="stage"><p class="stat">${esc(data.stat)}</p><p class="stat-label">${esc(data.label)}</p><p class="source">${esc(data.source)}</p></div>`;
+  } else if (data.type === "end") {
+    body = `<div class="stage"><h1>${esc(data.heading)}</h1><div class="links">${(data.links || [])
+      .map((l) => `<span>${esc(l)}</span>`).join("")}</div></div>`;
+  }
+
+  document.getElementById("root").innerHTML = `
+    <div class="head"><span class="mark">Foundry Speech<span>30 days</span></span><span class="where">${where}</span></div>
+    ${body}
+    <div class="caption">${esc(data.caption)}</div>
+    <div class="footer"><span>${esc(data.footer || "")}</span><span>${esc(data.disclosure || "")}</span></div>`;
+</script>
+</body>
+</html>

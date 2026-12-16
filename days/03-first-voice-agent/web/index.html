@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to the agent, Day 3</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .call { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--space-2xl) var(--space-3xl); align-items: start; }
+  .call h1 { font-size: var(--text-display-s); }
+  .call .try { margin-top: var(--space-xl); }
+  .call .try li { margin: var(--space-xs) 0; }
+  .state { min-height: 1.5em; margin-top: var(--space-md); color: var(--color-muted); }
+  .talk { min-height: 360px; }
+  .talk ol { list-style: none; margin: 0; padding: 0 var(--space-lg) var(--space-lg); }
+  .talk li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+  .talk b { font: 600 var(--text-sm)/1.7 var(--font-display); color: var(--color-ink); }
+  .talk .agent b { color: var(--color-accent); }
+  .talk .blank { display: block; color: var(--color-muted); }
+  @media (max-width: 800px) { .call { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap"><span class="brand">Foundry Speech<span>30 days</span></span><span class="audience-label">Day 3, local sample</span></div></header>
+<main class="wrap call">
+  <div>
+    <h1>Talk to the front desk</h1>
+    <p class="lead">You are a guest at the Contoso Hotel. The assistant that answers is AI, and so is its voice.</p>
+    <div class="actions"><button class="btn btn--primary" id="button" type="button">Start the call</button></div>
+    <p class="state" id="state" role="status">Uses your microphone. Headphones help.</p>
+    <div class="try">
+      <p>Things to ask:</p>
+      <ul>
+        <li>What time is breakfast, and what does it cost?</li>
+        <li>Can I leave my bags after I check out?</li>
+        <li>Do you have a rooftop pool?</li>
+      </ul>
+      <p>Then interrupt it while it is speaking.</p>
+    </div>
+  </div>
+  <section class="sheet talk" aria-label="Transcript">
+    <div class="sheet-head"><h2 class="sheet-title">Transcript</h2><span class="audience-label" id="model"></span></div>
+    <ol id="transcript" aria-live="polite"><li class="blank">The conversation appears here.</li></ol>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const rows = new Map();
+let call = null;
+
+fetch("/agent").then((r) => r.json()).then((a) => { $("model").textContent = a.model; });
+
+function row(who, id) {
+  const key = `${who}:${id}`;
+  if (!rows.has(key)) {
+    $("transcript").querySelector(".blank")?.remove();
+    const item = document.createElement("li");
+    item.className = who;
+    item.append(document.createElement("b"), document.createElement("span"));
+    item.firstChild.textContent = who === "agent" ? "Agent" : "You";
+    $("transcript").append(item);
+    rows.set(key, item.lastChild);
+  }
+  return rows.get(key);
+}
+
+async function start() {
+  const audio = new AudioContext();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  await audio.audioWorklet.addModule("/web/microphone.js");
+  const microphone = new AudioWorkletNode(audio, "microphone");
+  audio.createMediaStreamSource(stream).connect(microphone);
+
+  const socket = new WebSocket(`ws://${location.host}/call`);
+  socket.binaryType = "arraybuffer";
+  call = { audio, stream, socket, playing: new Set(), until: 0, note: "The call has ended." };
+  const current = call;
+
+  microphone.port.onmessage = ({ data }) => { if (socket.readyState === WebSocket.OPEN) socket.send(data); };
+
+  // Queue each piece of the agent's audio right after the previous one.
+  const play = (bytes) => {
+    const pcm = new Int16Array(bytes);
+    const buffer = audio.createBuffer(1, pcm.length, 24000);
+    buffer.getChannelData(0).set(Float32Array.from(pcm, (s) => s / 32768));
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.connect(audio.destination);
+    current.until = Math.max(audio.currentTime + 0.05, current.until);
+    source.start(current.until);
+    current.until += buffer.duration;
+    current.playing.add(source);
+    source.onended = () => {
+      current.playing.delete(source);
+      if (call === current && !current.playing.size && $("state").textContent === "Answering.") $("state").textContent = "Your turn.";
+    };
+  };
+
+  socket.onmessage = ({ data }) => {
+    if (data instanceof ArrayBuffer) return play(data);
+    const event = JSON.parse(data);
+    if (event.type === "ready") $("state").textContent = "Connected. Speak when the agent has greeted you.";
+    if (event.type === "guest_started") { // the guest is talking: the agent goes quiet at once
+      current.playing.forEach((source) => source.stop());
+      current.until = 0;
+      $("state").textContent = "Listening.";
+    }
+    if (event.type === "guest_stopped") { row("guest", event.id).textContent = "…"; $("state").textContent = "Answering."; }
+    if (event.type === "guest") row("guest", event.id).textContent = event.text || "(nothing recognized)";
+    if (event.type === "agent") row("agent", event.id).textContent += event.delta;
+    if (event.type === "ended" || event.type === "error") current.note = event.text;
+  };
+  socket.onclose = () => { if (call === current) stop(); };
+}
+
+function stop() {
+  const { audio, stream, socket, note } = call;
+  call = null;
+  socket.close();
+  stream.getTracks().forEach((track) => track.stop());
+  audio.close();
+  $("button").textContent = "Start the call";
+  $("state").textContent = note;
+}
+
+$("button").addEventListener("click", async () => {
+  if (call) return stop();
+  $("button").disabled = true;
+  $("state").textContent = "Connecting.";
+  $("transcript").replaceChildren();
+  rows.clear();
+  try {
+    await start();
+    $("button").textContent = "End the call";
+  } catch (error) {
+    $("state").textContent = error.name === "NotAllowedError"
+      ? "The browser blocked the microphone. Allow it for this page, then start again."
+      : `The call could not start: ${error.message}`;
+  } finally {
+    $("button").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

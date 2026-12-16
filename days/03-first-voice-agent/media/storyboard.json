@@ -1,0 +1,233 @@
+{
+  "day": 3,
+  "title": "Your first voice agent",
+  "section": "converse",
+  "narration_voice": "en-US-Paige:DragonHDV3Neural",
+  "disclosure": "Narration: AI-generated voice (Paige, Dragon HD V3, preview)",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Day 03 · Converse",
+      "heading": "Your first voice agent",
+      "sub": "A hotel front desk that answers the phone, built with Voice Live.",
+      "beats": [
+        {
+          "say": "Day three: your first voice agent. A hotel front desk that answers the phone."
+        }
+      ]
+    },
+    {
+      "type": "points",
+      "kicker": "The problem",
+      "heading": "A phone call asks for five things at once",
+      "items": [
+        "Hear speech through noise",
+        "Notice when the person has finished",
+        "Work out an answer",
+        "Say it in a natural voice",
+        "Stop talking when interrupted"
+      ],
+      "beats": [
+        {
+          "say": "Answering a call sounds simple. But software has to hear through noise, notice when you have finished,",
+          "show": {
+            "shown": 2
+          }
+        },
+        {
+          "say": "work out an answer, say it, and stop when you interrupt.",
+          "show": {
+            "shown": "all"
+          }
+        },
+        {
+          "say": "Voice Live does all five over one connection. So what is left for you to write?",
+          "show": {
+            "shown": "all"
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "The agent",
+      "heading": "The whole agent is one short file",
+      "columns": [
+        "Setting",
+        "What we wrote"
+      ],
+      "rows": [
+        [
+          "Model",
+          "gpt-4.1-mini. Nothing to deploy"
+        ],
+        [
+          "Voice",
+          "Ava, an HD voice"
+        ],
+        [
+          "Greeting",
+          "Says that it is the hotel's AI assistant"
+        ],
+        [
+          "Facts",
+          "Check-out, late check-out, breakfast, parking, luggage"
+        ],
+        [
+          "Rules",
+          "Answer briefly. Never guess. Offer a colleague"
+        ]
+      ],
+      "beats": [
+        {
+          "say": "One short file. It names a model and a voice, and a greeting that says this is AI.",
+          "show": {
+            "shown": 3
+          }
+        },
+        {
+          "say": "Then one page of facts, and three rules: answer briefly, never guess, and offer a colleague.",
+          "show": {
+            "shown": "all"
+          }
+        },
+        {
+          "say": "Here is a real call, uncut, with its real pauses.",
+          "show": {
+            "shown": "all"
+          }
+        }
+      ]
+    },
+    {
+      "type": "call",
+      "kicker": "The call",
+      "heading": "One call, uncut. Both voices are AI-generated",
+      "recording": "out/day03/call.json"
+    },
+    {
+      "type": "points",
+      "kicker": "What happened",
+      "heading": "Three things to notice",
+      "items": [
+        "“Stay a bit longer” never mentioned check-out. The agent kept the context",
+        "The hotel facts say nothing about a pool. The agent said so, and offered a person",
+        "The replies began 1.4 to 1.8 seconds after the guest's last word"
+      ],
+      "beats": [
+        {
+          "say": "Notice three things. The guest only said, stay a bit longer, and the agent kept the context.",
+          "show": {
+            "shown": 1
+          }
+        },
+        {
+          "say": "It had no facts about a pool. So it said so, and offered a person.",
+          "show": {
+            "shown": 2
+          }
+        },
+        {
+          "say": "And each reply began within two seconds of the guest's last word.",
+          "show": {
+            "shown": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "The choice",
+      "heading": "Changing the model is one line",
+      "columns": [
+        "Model",
+        "Price tier",
+        "Typical response"
+      ],
+      "rows": [
+        [
+          "gpt-realtime-2.1",
+          "Pro",
+          "1.8 seconds"
+        ],
+        [
+          "gpt-4.1",
+          "Pro",
+          "1.5 seconds"
+        ],
+        [
+          "gpt-realtime-2.1-mini",
+          "Standard",
+          "1.9 seconds"
+        ],
+        [
+          "gpt-4.1-mini",
+          "Standard",
+          "1.5 seconds"
+        ],
+        [
+          "gpt-4.1-nano",
+          "Lite",
+          "1.4 seconds"
+        ],
+        [
+          "gpt-5-nano",
+          "Lite",
+          "1.5 seconds"
+        ]
+      ],
+      "beats": [
+        {
+          "say": "The model is one line, so we ran the same questions on six of them, in three price tiers.",
+          "show": {
+            "shown": "all"
+          }
+        },
+        {
+          "say": "On this one-page script, the larger models were not faster, and every model gave the right facts. Start small, then test with your own questions.",
+          "show": {
+            "shown": "all"
+          }
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "The number",
+      "stat": "About 1.4 cents",
+      "label": "What the 38-second call cost to run, or roughly 2 cents a minute.",
+      "source": "Our estimate: tokens reported for this call, at list prices for East US 2 on 15 December 2026 (Azure Retail Prices API). Phone line and hosting not included.",
+      "beats": [
+        {
+          "say": "That call cost about one point four cents to run. Roughly two cents a minute."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "kicker": "Try it",
+      "heading": "Now talk to it yourself",
+      "image": "out/day03/talk.png",
+      "beats": [
+        {
+          "say": "The day's sample opens in your browser. Press start, ask about breakfast, and interrupt it."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "kicker": "Next",
+      "heading": "Read the playbook. Run the code.",
+      "links": [
+        "Day 3 playbook page",
+        "days/03-first-voice-agent",
+        "Next: Day 4, natural conversation"
+      ],
+      "beats": [
+        {
+          "say": "Read the playbook, run the code, and change one fact. Day four makes the conversation feel natural."
+        }
+      ]
+    }
+  ]
+}
