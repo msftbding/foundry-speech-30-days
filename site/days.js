@@ -23,7 +23,7 @@ window.DAYS = [
     business: "One platform instead of five vendors, and a map of which capability fits which problem.",
     build: "A no-code tour of the Foundry playgrounds, the ways to build, and what is retired." },
 
-  { n: 3, section: "converse", slug: "03-first-voice-agent", status: "video", seconds: 125, level: "Beginner", minutes: 15,
+  { n: 3, section: "converse", slug: "03-first-voice-agent", status: "video", seconds: 144, level: "Beginner", minutes: 15,
     title: "Your first voice agent with Voice Live",
     outcome: "Talk to an agent you built, in the browser, in 15 minutes.",
     business: "A front-desk agent for routine calls, what one call costs to run, and which approach to pick.",

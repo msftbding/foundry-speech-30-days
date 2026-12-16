@@ -2,8 +2,8 @@
   "day": 3,
   "title": "Your first voice agent",
   "section": "converse",
-  "narration_voice": "en-US-Paige:DragonHDV3Neural",
-  "disclosure": "Narration: AI-generated voice (Paige, Dragon HD V3, preview)",
+  "narration_voice": "en-US-Colin:DragonHDV3Neural",
+  "disclosure": "Narration: AI-generated voice (Colin, Dragon HD V3, preview)",
   "scenes": [
     {
       "type": "title",
@@ -12,7 +12,7 @@
       "sub": "A hotel front desk that answers the phone, built with Voice Live.",
       "beats": [
         {
-          "say": "Day three: your first voice agent. A hotel front desk that answers the phone."
+          "say": "Say you run a hotel. It's late, and the phone rings. Who picks up? Today, you'll build a voice agent that answers the call."
         }
       ]
     },
@@ -29,19 +29,19 @@
       ],
       "beats": [
         {
-          "say": "Answering a call sounds simple. But software has to hear through noise, notice when you have finished,",
+          "say": "Talking on the phone feels easy to us. For a computer, it's hard. It has to hear you over the noise, and know when you're done talking.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "work out an answer, say it, and stop when you interrupt.",
+          "say": "Then it has to think, talk back, and stop if you cut in.",
           "show": {
             "shown": "all"
           }
         },
         {
-          "say": "Voice Live does all five over one connection. So what is left for you to write?",
+          "say": "The good news? Voice Live handles all of it. So what's left for you?",
           "show": {
             "shown": "all"
           }
@@ -80,19 +80,19 @@
       ],
       "beats": [
         {
-          "say": "One short file. It names a model and a voice, and a greeting that says this is AI.",
+          "say": "Just one short file. You pick a model. You pick a voice. And you write a hello that tells people they're talking to AI.",
           "show": {
             "shown": 3
           }
         },
         {
-          "say": "Then one page of facts, and three rules: answer briefly, never guess, and offer a colleague.",
+          "say": "Next, you add what it should know, like check-out times and parking. Then three simple rules. Keep it short. Don't guess. And if you're stuck, offer a colleague.",
           "show": {
             "shown": "all"
           }
         },
         {
-          "say": "Here is a real call, uncut, with its real pauses.",
+          "say": "Ready to hear it? This is a real call. We didn't cut a thing.",
           "show": {
             "shown": "all"
           }
@@ -116,19 +116,19 @@
       ],
       "beats": [
         {
-          "say": "Notice three things. The guest only said, stay a bit longer, and the agent kept the context.",
+          "say": "Did you catch that? The guest just asked to stay a bit longer. And the agent knew they meant check-out.",
           "show": {
             "shown": 1
           }
         },
         {
-          "say": "It had no facts about a pool. So it said so, and offered a person.",
+          "say": "Then came the pool. We never told it about a pool. So it didn't make one up. It offered to get help instead.",
           "show": {
             "shown": 2
           }
         },
         {
-          "say": "And each reply began within two seconds of the guest's last word.",
+          "say": "And it was quick. Every answer started in less than two seconds.",
           "show": {
             "shown": 3
           }
@@ -178,13 +178,13 @@
       ],
       "beats": [
         {
-          "say": "The model is one line, so we ran the same questions on six of them, in three price tiers.",
+          "say": "Want to try a different model? Just change one line. We tried six.",
           "show": {
             "shown": "all"
           }
         },
         {
-          "say": "On this one-page script, the larger models were not faster, and every model gave the right facts. Start small, then test with your own questions.",
+          "say": "Here's the surprise. Overall, the bigger ones weren't faster, and all six got the facts right. So start small, and test it with your own questions.",
           "show": {
             "shown": "all"
           }
@@ -199,7 +199,7 @@
       "source": "Our estimate: tokens reported for this call, at list prices for East US 2 on 15 December 2026 (Azure Retail Prices API). Phone line and hosting not included.",
       "beats": [
         {
-          "say": "That call cost about one point four cents to run. Roughly two cents a minute."
+          "say": "And the cost? This whole call was about one point four cents. That's around two cents a minute."
         }
       ]
     },
@@ -210,7 +210,7 @@
       "image": "out/day03/talk.png",
       "beats": [
         {
-          "say": "The day's sample opens in your browser. Press start, ask about breakfast, and interrupt it."
+          "say": "Now it's your turn. Open the sample, press start, and ask about breakfast. Then cut in while it's talking. Go on, it won't mind."
         }
       ]
     },
@@ -225,7 +225,7 @@
       ],
       "beats": [
         {
-          "say": "Read the playbook, run the code, and change one fact. Day four makes the conversation feel natural."
+          "say": "Everything you need is on the day three page. Change one fact, call it again, and see what happens. Next time, we'll make the conversation feel even more natural."
         }
       ]
     }

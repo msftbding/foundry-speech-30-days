@@ -100,6 +100,7 @@ class Call:
         self.started = time.perf_counter()
         self.track = bytearray()
         self.to_say = b""              # guest audio waiting to be sent
+        self.guest_at = None           # where the guest's next piece of audio goes on the track
         self.guest_stopped = None      # when the guest's last word was sent
         self.agent_started = None      # when the first audio of this reply arrived
         self.agent_until = 0.0         # when the reply finishes playing
@@ -115,7 +116,7 @@ class Call:
         return time.perf_counter() - self.started
 
     def record(self, at: float, audio: bytes) -> None:
-        start = int(at * RATE) * 2
+        start = round(at * RATE) * 2
         if len(self.track) < start + len(audio):
             self.track.extend(b"\x00" * (start + len(audio) - len(self.track)))
         self.track[start:start + len(audio)] = audio
@@ -126,9 +127,12 @@ class Call:
         while True:
             chunk, self.to_say = self.to_say[:CHUNK], self.to_say[CHUNK:]
             if chunk:
-                at = self.now()
-                self.record(at, chunk)
-                self.guest_stopped = at + len(chunk) / 2 / RATE
+                # Lay the pieces end to end. Placing each one by the clock leaves clicks between them.
+                if self.guest_at is None:
+                    self.guest_at = self.now()
+                self.record(self.guest_at, chunk)
+                self.guest_at += len(chunk) / 2 / RATE
+                self.guest_stopped = self.guest_at
             await self.connection.input_audio_buffer.append(
                 audio=base64.b64encode(chunk.ljust(CHUNK, b"\x00")).decode("ascii"))
             due += 0.1
@@ -149,8 +153,9 @@ class Call:
                 self.heard.append(event.transcript.strip())
             elif event.type == ServerEventType.INPUT_AUDIO_BUFFER_SPEECH_STARTED:
                 # The guest is talking: whatever the agent had left to say is not played.
-                self.agent_until = min(self.agent_until, self.now())
-                del self.track[int(self.now() * RATE) * 2:]
+                if self.agent_until > self.now():
+                    self.agent_until = self.now()
+                    del self.track[round(self.agent_until * RATE) * 2:]
             elif event.type == ServerEventType.RESPONSE_AUDIO_TRANSCRIPT_DONE:
                 self.said.append(event.transcript.strip())
             elif event.type == ServerEventType.RESPONSE_DONE:
@@ -187,6 +192,7 @@ class Call:
         start = self.now()
         self.turns.append({"who": "guest", "text": text, "start": round(start, 3),
                            "end": round(start + len(audio) / 2 / RATE, 3)})
+        self.guest_at = None
         self.to_say = audio
         return await self.reply()
 
